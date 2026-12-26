@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Knine Marketing Portfolio</title>
+<meta name="description" content="Knine Marketing quay và dựng video ngắn, xây kênh TikTok, Reels cho quán ăn, tiệm bánh, cà phê, spa và thương hiệu. Xem video đã làm và nhắn Zalo nhận báo giá.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Knine Marketing: video ngắn khiến khách muốn ghé quán">
+<meta property="og:description" content="Lo trọn từ ý tưởng, quay đến dựng. Xem video Knine đã làm cho khách.">
+<meta name="theme-color" content="#0b0c0f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Màu lấy từ áo của team: nền đen, logo K9 xanh điện. Ảnh hậu trường nằm ở bts/, video ở v/. */
+:root{color-scheme:light;--black:#0b0c0f;--coal:#17191f;--white:#fff;--paper:#f3f4f6;--ink:#0b0c0f;--mute:#565c68;--dim:#b4bac6;--blue:#1d56f0;--sky:#7cc4ff;--line:#dcdfe5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--white);color:var(--ink);font:400 17px/1.6 Archivo,"Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+h1,h2{font-weight:750;font-stretch:112%;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,52px)}
+h3{font-weight:700;font-stretch:106%;letter-spacing:-.01em;line-height:1.25}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px 48px;align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.head p{color:var(--mute);max-width:52ch}
+.dark{background:var(--black);color:var(--white)}
+.dark .head p{color:var(--dim)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:6px;background:var(--blue);color:#fff;font-weight:650;text-decoration:none;white-space:nowrap;transition:background .2s}
+.btn:hover{background:#0f41c9}
+.btn.ghost{background:none;box-shadow:inset 0 0 0 1.5px #ffffff66}
+.btn.ghost:hover{background:#ffffff1c}
+
+nav{position:sticky;top:0;z-index:20;background:var(--black);color:#fff;display:flex;align-items:center;gap:28px;padding:0 max(5vw,16px,calc((100vw - 1240px)/2));height:64px}
+nav .mark{font-weight:800;font-stretch:118%;font-size:20px;letter-spacing:-.02em;text-decoration:none;margin-right:auto;white-space:nowrap}
+.mark span{font-weight:450;font-stretch:100%;color:var(--sky);margin-left:6px;letter-spacing:0}
+nav .l{text-decoration:none;font-size:16px;font-weight:550;padding:10px 0;color:#e6e9ef}
+nav .l:hover{color:var(--sky)}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+
+.hero{background:var(--black);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);min-height:min(calc(100svh - 64px),840px)}
+.hero .t{padding:clamp(32px,5vw,80px) clamp(24px,4vw,64px) clamp(32px,5vw,72px) max(5vw,calc((100vw - 1240px)/2));display:flex;flex-direction:column;justify-content:center;gap:24px}
+.hero h1{font-size:clamp(36px,4.3vw,64px)}
+.hero p{color:#d5d9e2;max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.stage{display:grid;grid-template-rows:minmax(0,1fr) auto;background:#000}
+.shot{position:relative;overflow:hidden;min-height:0;cursor:crosshair}
+.shot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+.cam{position:absolute;left:0;top:0;width:clamp(170px,16.5vw,236px);aspect-ratio:9/17;border-radius:30px;padding:7px;background:#05060a;box-shadow:0 24px 60px #000b,inset 0 0 0 1.5px #ffffff40;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+.cam.go{transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.cam:active{cursor:grabbing}
+.scr{position:relative;width:100%;height:100%;border-radius:23px;overflow:hidden;background:#111}
+.scr>img{position:absolute;max-width:none;pointer-events:none}
+.cam.go .scr>img{transition:left .9s cubic-bezier(.3,.7,.2,1),top .9s cubic-bezier(.3,.7,.2,1)}
+.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0000 calc(33.3% - 1px),#fff5 33.3%,#0000 33.4%,#0000 calc(66.6% - 1px),#fff5 66.6%,#0000 66.7%),linear-gradient(#0000 calc(33.3% - 1px),#fff5 33.3%,#0000 33.4%,#0000 calc(66.6% - 1px),#fff5 66.6%,#0000 66.7%)}
+.snap{position:absolute;left:50%;bottom:14px;width:58px;height:58px;margin-left:-29px;border-radius:50%;border:4px solid #fff;background:#0004;padding:4px}
+.snap::before{content:"";display:block;width:100%;height:100%;border-radius:50%;background:#f0382e;transition:transform .2s,border-radius .2s}
+.snap:hover::before{transform:scale(.86)}
+.cam.live .snap::before{transform:scale(.5);border-radius:22%}
+.cam.live .grid,.cam:not(.live) .scr video{display:none}
+.cam.flash .scr::after{content:"";position:absolute;inset:0;background:#fff;animation:fl .35s forwards}
+@keyframes fl{to{opacity:0}}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 20px;align-items:center;padding:14px max(5vw,calc((100vw - 1240px)/2)) 14px 20px;background:var(--coal)}
+.ctl p{font-size:16px;line-height:1.4;max-width:none}
+.scn{display:flex;gap:6px}
+.scn button{border:0;padding:0;width:52px;height:52px;border-radius:6px;overflow:hidden;opacity:.6;background:none}
+.scn button:hover{opacity:1}
+.scn [aria-pressed=true]{opacity:1;box-shadow:0 0 0 2px var(--coal),0 0 0 4px var(--sky)}
+.scn img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border-radius:50%;background:var(--blue);display:grid;place-items:center;transition:transform .2s}
+.play svg{width:15px;height:17px;fill:#fff;margin-left:3px}
+button:hover>.im>.play{transform:scale(1.1)}
+
+.nums{background:var(--blue);color:#fff;padding:0 max(5vw,16px)}
+.nums .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.nums div div{padding:clamp(20px,2.6vw,34px) 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.nums b{font-size:clamp(34px,4.6vw,60px);font-weight:750;font-stretch:115%;line-height:1;letter-spacing:-.03em}
+
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.mos button{position:relative;border:0;padding:0;background:var(--coal);height:clamp(300px,37vw,500px);border-radius:6px;overflow:hidden;text-align:left}
+.mos .w{grid-column:span 2}
+.mos img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.mos button:hover img{transform:scale(1.03)}
+.mos span{position:absolute;inset:auto 0 0;padding:56px 16px 14px;background:linear-gradient(#0000,#000c);color:#fff;font-weight:550;font-size:16px;line-height:1.35}
+
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:46px;padding:0 18px;border:0;border-radius:6px;background:var(--paper);font-weight:600;font-size:16px;white-space:nowrap}
+.tabs button:hover{background:#e4e7ec}
+.tabs [aria-selected=true]{background:var(--black);color:#fff}
+.card .im video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tools{margin-top:-12px;margin-bottom:28px}
+.idea{background:var(--blue);color:#fff}
+.idea .head p{color:#e3eaff}
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+fieldset{border:0;margin:0 0 28px;padding:0}
+legend,.lab label{font-weight:650;font-size:18px;padding:0;margin-bottom:12px;display:block}
+.opt{display:flex;flex-wrap:wrap;gap:8px}
+.opt button{min-height:46px;padding:8px 16px;border-radius:6px;border:0;background:#ffffff24;font-weight:600;font-size:16px;line-height:1.3}
+.opt button:hover{background:#ffffff3d}
+.opt [aria-pressed=true]{background:#fff;color:var(--ink)}
+.lab input{width:100%;min-height:52px;border:0;border-radius:6px;padding:0 16px;font:inherit;background:#fff;color:var(--ink)}
+.idea :focus-visible{outline-color:#fff}
+.out{background:var(--white);color:var(--ink);border-radius:8px;padding:clamp(20px,2.6vw,34px)}
+.out h3{font-size:clamp(22px,2.2vw,28px);margin-bottom:18px}
+.beat{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.beat b{color:var(--blue);font-weight:700}
+.sam{display:grid;grid-template-columns:78px minmax(0,1fr);gap:16px;align-items:center;width:100%;border:0;background:var(--paper);border-radius:6px;padding:10px;text-align:left;margin:8px 0 20px;line-height:1.4}
+.sam:hover{background:#e4e7ec}
+.sam img{width:78px;height:104px;object-fit:cover;border-radius:4px}
+.sam span{color:var(--mute);font-size:15px;display:block}
+.out .acts .btn{flex:1 1 180px;padding:0 14px}
+.btn.ink{background:var(--black)}.btn.ink:hover{background:#2a2e38}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:62ch;margin:28px 0 8px}
+.brand{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 48px;padding:36px 0;border-top:1px solid var(--line)}
+.brand:first-of-type{border:0}
+.brand h3{font-size:26px}
+.place{color:var(--mute);font-size:15px;margin:4px 0 12px}
+.brand .fm{color:var(--blue);font-weight:600;font-size:15px;margin-top:12px}
+.rail{display:flex;align-items:flex-start;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:4px}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:none;width:clamp(158px,15.5vw,200px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left}
+.card .im{display:block;position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:var(--coal)}
+.card img{width:100%;height:100%;object-fit:cover}
+.card.land{width:min(78vw,440px)}
+.card.land .im{aspect-ratio:16/9}
+.dur{position:absolute;left:10px;bottom:12px;background:#000a;color:#fff;font-size:13px;font-weight:600;line-height:1;padding:5px 7px;border-radius:4px}
+.card b{display:block;font-weight:600;font-size:16px;line-height:1.35;margin-top:10px}
+
+.pk{background:var(--paper)}
+.deal{background:var(--blue);color:#fff;border-radius:8px;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1.3fr) auto;gap:24px 48px;align-items:center}
+.deal h3{font-size:clamp(25px,3vw,38px);line-height:1.15;text-wrap:balance}
+.deal p{margin-top:14px;max-width:50ch}
+.price{font-size:clamp(44px,6vw,78px);font-weight:800;font-stretch:118%;letter-spacing:-.04em;line-height:1;white-space:nowrap}
+.price small{font-size:.32em;font-weight:600;font-stretch:100%;letter-spacing:0}
+.deal .btn{background:#fff;color:var(--ink);margin-top:20px;width:100%}
+.deal .btn:hover{background:#dfe8ff}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px;margin-top:20px}
+.list div{padding:26px 0;border-bottom:1px solid #cdd1d9}
+.list h3{font-size:22px;margin-bottom:6px}
+.list p{color:var(--mute)}
+
+.end{background:var(--black);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.end>img{width:100%;height:100%;object-fit:cover;object-position:50% 78%;min-height:420px;max-height:900px}
+.end .t{padding:clamp(48px,6vw,96px) max(5vw,calc((100vw - 1240px)/2)) clamp(48px,6vw,96px) clamp(24px,5vw,72px);align-self:center}
+.steps{list-style:none;margin:28px 0 32px}
+.steps li{padding:14px 0;border-top:1px solid #ffffff26;font-weight:650;font-size:18px}
+.steps span{display:block;font-weight:400;font-size:16px;color:var(--dim)}
+.tel{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:750;font-stretch:112%;letter-spacing:-.02em;text-decoration:none;margin-bottom:20px;white-space:nowrap}
+footer{background:var(--black);color:var(--dim);font-size:15px;padding:24px max(5vw,16px);border-top:1px solid #ffffff1f}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;justify-content:space-between}
+.bar{display:none}
+
+dialog{border:0;padding:0;margin:0;background:#050609;color:#fff;width:100%;height:100%;max-width:none;max-height:none}
+dialog::backdrop{background:#050609}
+.lb{height:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px}
+.lb figure{display:flex;flex-direction:column;align-items:center;gap:12px}
+.lb video,.lb img{max-height:calc(100svh - 120px);max-width:100%;border-radius:8px}
+.lb [hidden]{display:none}
+.lb figcaption{text-align:center;font-weight:600;line-height:1.4}
+.lb small{display:block;font-weight:400;font-size:15px;color:var(--dim)}
+.nb{width:48px;height:48px;border-radius:50%;border:0;background:#ffffff24;color:#fff;font-size:24px;line-height:1;z-index:2}
+.nb:hover{background:var(--blue)}
+.x{position:fixed;top:14px;right:14px;font-size:18px}
+
+@media(max-width:1000px){nav .l{display:none}}
+@media(max-width:820px){
+ .head,.brand,.deal,.end{grid-template-columns:minmax(0,1fr)}
+ .head{align-items:start}
+ .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+ .stage{order:-1}
+ .shot{height:min(108vw,54svh);min-height:330px}
+ .cam{width:clamp(136px,37vw,190px)}
+ .snap{width:52px;height:52px;margin-left:-26px;bottom:10px}
+ .ctl{padding:12px max(5vw,16px)}
+ .ctl p{font-size:15px}
+ .lab{grid-template-columns:minmax(0,1fr)}
+ .hero .t{padding:32px max(5vw,16px) 44px;gap:18px}
+ .hero h1{padding-right:0}
+ .mos{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .mos button{height:62vw;max-height:460px}
+ .mos .w{height:84vw;max-height:560px}
+ .mos span{font-size:15px;padding:44px 12px 11px}
+ .brand{gap:18px;padding:28px 0}
+ .rail{margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px);scroll-padding-left:max(5vw,16px)}
+ .end>img{max-height:520px}
+ .end .t{padding:44px max(5vw,16px) 56px}
+ footer{padding-bottom:96px}
+ .bar{position:fixed;z-index:15;inset:auto 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--black);border-top:1px solid #ffffff1f}
+ .bar .btn{min-height:48px;padding:0 10px}
+ nav .btn{display:none}
+}
+@media(max-width:600px){
+ .list{grid-template-columns:minmax(0,1fr)}
+ .nums div div{display:block;font-size:15px;line-height:1.35;padding-right:8px}
+ .nums b{display:block;margin-bottom:6px}
+ .acts .btn{flex:1 1 100%}
+ .lb{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr) auto;justify-items:center}
+ .lb figure{grid-column:1/-1;order:-1}
+ .lb video,.lb img{max-height:calc(100svh - 190px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Chính">
+  <a class="mark" href="#top">KNine<span>Marketing</span></a>
+  <a class="l" href="#hau-truong">Hậu trường</a><a class="l" href="#du-an">Dự án</a><a class="l" href="#y-tuong">Lên ý tưởng</a><a class="l" href="#goi">Gói dịch vụ</a><a class="l" href="#lienhe">Liên hệ</a>
+  <a class="btn" href="https://zalo.me/0386693551">Nhắn Zalo</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="t">
+    <h1>Video ngắn khiến khách muốn ghé quán ngay hôm nay</h1>
+    <p>Knine Marketing mang máy quay, đèn và kịch bản tới tận quán. Từ ý tưởng, quay đến dựng, chúng tôi lo trọn để chủ quán chỉ việc đón khách.</p>
+    <div class="acts"><a class="btn" href="https://zalo.me/0386693551">Nhắn Zalo nhận báo giá</a><a class="btn ghost" href="#du-an">Xem video đã làm</a></div>
+  </div>
+  <div class="stage">
+    <div class="shot" id="shot">
+      <img id="scene" src="bts/hero.jpg" alt="Hai thành viên Knine Marketing mặc áo đen logo K9 đang quay quầy bánh, bên cạnh là đèn LED" fetchpriority="high">
+      <div class="cam" id="cam" tabindex="0" role="group" aria-label="Máy quay: kéo hoặc dùng phím mũi tên để ngắm cảnh">
+        <div class="scr"><img id="lens" src="bts/hero.jpg" alt=""><div class="grid"></div><video id="cv" muted loop playsinline preload="none"></video></div>
+        <button class="snap" id="snap" aria-label="Bấm quay để xem video hoàn thiện"></button>
+      </div>
+    </div>
+    <div class="ctl"><p id="hint" aria-live="polite">Kéo điện thoại để ngắm cảnh, bấm nút đỏ để xem thành phẩm.</p><div class="scn" id="scn" role="group" aria-label="Chọn buổi quay"></div></div>
+  </div>
+</header>
+
+<section class="nums" aria-label="Con số"><div class="wrap">
+  <div><b id="nBrand">24</b> thương hiệu &amp; dự án</div><div><b id="nInd">9</b> ngành nghề</div><div><b>380+</b> video đã sản xuất</div>
+</div></section>
+
+<section class="band dark" id="hau-truong"><div class="wrap">
+  <div class="head"><h2>Mang cả đội quay tới tận nơi</h2><p>Đèn, chân máy, gimbal và người canh kịch bản, chụp lúc team đang làm việc. Bấm vào ảnh để xem lớn.</p></div>
+  <div class="mos" id="mos"></div>
+</div></section>
+
+<section class="band" id="du-an"><div class="wrap">
+  <div class="head"><h2>Video đã làm, xếp theo ngành</h2><p>Chọn ngành gần với bạn nhất, rồi bấm vào video để xem có tiếng.</p></div>
+  <div class="acts tools"><button class="btn ink" id="rnd" style="border:0">Mở ngẫu nhiên một video</button></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Ngành nghề"></div>
+  <div id="panel" role="tabpanel"></div>
+</div></section>
+
+<section class="band idea" id="y-tuong"><div class="wrap">
+  <div class="head"><h2>Thử lên ý tưởng video cho quán bạn</h2><p>Chọn vài mục bên dưới, khung kịch bản đổi theo ngay. Ưng ý thì chép lại và gửi Zalo cho team.</p></div>
+  <div class="lab">
+    <div>
+      <fieldset><legend>Bạn kinh doanh gì?</legend><div class="opt" data-k="type"></div></fieldset>
+      <fieldset><legend>Muốn video theo kiểu nào?</legend><div class="opt" data-k="style"></div></fieldset>
+      <fieldset><legend>Video này để làm gì?</legend><div class="opt" data-k="goal"></div></fieldset>
+      <label for="shop">Tên quán (không bắt buộc)</label><input id="shop" maxlength="40" autocomplete="off" placeholder="Ví dụ: Bếp Nhà Mình">
+    </div>
+    <div class="out"><div id="out" aria-live="polite"></div><div class="acts"><button class="btn ink" id="copy" style="border:0">Chép ý tưởng</button><a class="btn" href="https://zalo.me/0386693551">Mở Zalo để gửi</a></div></div>
+  </div>
+</div></section>
+
+<section class="band pk" id="goi"><div class="wrap">
+  <div class="head"><h2>Các gói chúng tôi đang nhận</h2><p>Chọn theo mục tiêu: phủ kênh đều đặn, đẩy một món hay một chương trình, hoặc xây hình ảnh thương hiệu lâu dài.</p></div>
+  <div class="deal">
+    <div><h3>Chưa tới 200K mỗi ngày, quán có cả team làm kênh</h3><p>Gói xây kênh cho quán: đội ngũ lo từ kịch bản, quay đến dựng. Nhắn Zalo để nhận chi tiết gói.</p></div>
+    <div><div class="price">5tr9<small> /tháng</small></div><a class="btn" href="https://zalo.me/0386693551">Hỏi gói này qua Zalo</a></div>
+  </div>
+  <div class="list">
+    <div><h3>Review tận nơi</h3><p>Đội quay tới quán, spa, cửa hàng. Review món, dịch vụ, không gian theo góc nhìn khách hàng, có địa chỉ và giờ mở cửa cuối video.</p></div>
+    <div><h3>Review chuyên sâu</h3><p>Kịch bản bám trend để dễ lên xu hướng: POV, tình huống hài, so sánh món, voice-over kể chuyện, phụ đề động.</p></div>
+    <div><h3>Xây kênh thương hiệu</h3><p>Chuỗi video dài hơi cho chủ doanh nghiệp: chủ nói trước camera, hậu trường, câu chuyện khách hàng, kênh hài văn phòng hoặc tiệm.</p></div>
+    <div><h3>Bếp online &amp; giả live</h3><p>Video bán hàng cho bếp giao tận nhà: cận món, đóng gói, shipper, khung live bán hàng có bình luận.</p></div>
+    <div><h3>Sáng tạo chuyên nghiệp</h3><p>Lookbook người mẫu quay 4K, phim ngắn cinematic, review công nghệ khung ngang cho YouTube.</p></div>
+  </div>
+</div></section>
+
+<section class="end" id="lienhe">
+  <img src="bts/nha-chay.jpg" alt="Cả bàn nâng ly tại quán Lẩu Bò Nhà Cháy buổi tối" loading="lazy">
+  <div class="t">
+    <h2>Quán của bạn sẽ là video tiếp theo</h2>
+    <ol class="steps">
+      <li>Gửi thông tin quán<span>Món chủ lực, chương trình đang chạy, khách hàng muốn nhắm tới.</span></li>
+      <li>Nhận kịch bản<span>Hook ba giây đầu, ý chính, lời thoại hoặc voice-over cho từng video.</span></li>
+      <li>Quay tại quán<span>Cận món, không gian, nhân viên, khách thật.</span></li>
+      <li>Duyệt bản dựng<span>Chỉnh chữ, nhạc, nhịp trước khi xuất bản cuối.</span></li>
+    </ol>
+    <a class="tel" href="tel:0386693551">0386 693 551</a>
+    <div class="acts"><a class="btn" href="https://zalo.me/0386693551">Nhắn Zalo</a><a class="btn ghost" href="tel:0386693551">Gọi ngay</a></div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>Knine Marketing, Hotline/Zalo <span style="white-space:nowrap">0386 693 551</span>, cập nhật 12/2026</span><span>Tên quán và nội dung thuộc về từng thương hiệu.</span></div></footer>
+<div class="bar"><a class="btn ghost" href="tel:0386693551">Gọi ngay</a><a class="btn" href="https://zalo.me/0386693551">Nhắn Zalo</a></div>
+
+<dialog id="dlg" aria-label="Xem lớn"><div class="lb">
+  <button class="nb" id="prev" aria-label="Trước">&#8249;</button>
+  <figure><video id="player" controls playsinline preload="metadata"></video><img id="photo" alt="" hidden><figcaption id="cap"></figcaption></figure>
+  <button class="nb" id="next" aria-label="Sau">&#8250;</button>
+  <button class="nb x" id="close" aria-label="Đóng">&#10005;</button>
+</div></dialog>
+
+<script>
+{
+// D: [thời lượng giây, 1 nếu khung ngang]. IND: ngành > thương hiệu > video (tên file trong v/, tiêu đề).
+const D={"vyanh-xoi":[68,0],"vyanh-chim":[58,0],"vyanh-nem":[69,0],"vyanh-lau":[66,0],"bh-chamuc":[44,0],"bh-giacay":[41,0],"bhq-chaca":[52,0],"bhq-lauech":[36,0],"cx-dauphu":[35,0],"cx-chioi":[42,0],"knc-rieucua":[49,0],"knc-ech":[22,0],"knc-myxao":[27,0],"chay-final":[42,0],"chay-pov":[73,0],"ngan-toi":[44,0],"ngan-phocuon":[77,0],"bunbo":[54,0],"coco-raylo":[40,0],"coco-9k":[48,0],"coco-donut":[65,0],"coco-hai":[54,0],"tite-nuoc":[26,0],"tite-art":[18,0],"vat-6":[23,0],"vat-trend":[7,0],"lang-dd":[53,0],"lang-ship":[34,0],"pattaya-body":[98,0],"pattaya-goi":[103,0],"hani-truongtho":[33,0],"hani-pov":[46,0],"yen-doithu":[64,0],"yen-quatang":[46,0],"milina-baoan":[62,0],"look-f6":[20,0],"look-f7":[30,0],"look-setxanh":[13,0],"bida-72":[31,0],"bida-win":[62,0],"bida-kaen":[26,0],"xam-quyt":[49,0],"xam-khachnghi":[33,0],"xam-giaykhen":[48,0],"bds-an":[48,0],"bds-ngoc":[70,0],"vp-complain":[17,0],"vp-quytac":[49,0],"tech-ssd":[61,1],"film-doan":[141,1]};
+const IND=[
+ {id:"bep-online",name:"Bếp online & giao món",lead:"Món ăn phải ngon qua màn hình: cận món, khói nóng, đóng hộp, shipper chạy đơn. Video kết bằng giờ nhận order để khách đặt ngay.",brands:[
+  {n:"Bếp Nhà Vy Anh",p:"Bếp online · TP.HCM",d:"Kênh bán xôi, lẩu và món Bắc giao tận nhà. Chuỗi video theo combo, món mới và món đặc sản giao tận nhà.",f:["Cận món ASMR","Voice-over","Khung order"],v:[["vyanh-xoi","Bộ 3 xôi Bắc"],["vyanh-chim","Siêu phẩm chim bồ câu quay"],["vyanh-nem","Nem cua bể chiên giòn"],["vyanh-lau","Combo lẩu thần thánh"]]},
+  {n:"Bếp Hương",p:"Bếp online · TP.HCM",d:"Chủ bếp xuất hiện trước camera, giới thiệu món nhậu và đặc sản Hà Nội bằng giọng thật.",f:["Chủ quán nói","Phụ đề karaoke"],v:[["bh-chamuc","Chả mực giã tay Hạ Long"],["bh-giacay","Giả cầy cho ngày đổi gió"]]},
+  {n:"Bếp Hương Quê",p:"Bếp online · TP.HCM",d:"Món Bắc nấu sẵn: từng bước chế biến, chữ động trên món và lời mời đặt cuối video.",f:["Quy trình nấu","Chữ động"],v:[["bhq-chaca","Chả cá Lã Vọng"],["bhq-lauech","Lẩu ếch măng chua"]]},
+  {n:"Chuan Xiang 18 Wan",p:"Quán món Trung · Q.7",d:"Đầu bếp người Trung đứng bếp. Video song ngữ Việt và Trung, có kịch bản tình huống với nhân vật dẫn.",f:["Song ngữ","Tình huống","Lửa bếp"],v:[["cx-dauphu","Đậu phụ Tứ Xuyên cay tê"],["cx-chioi","Chị ơi, 120K ăn đồ Trung được không?"]]}
+ ]},
+ {id:"nha-hang",name:"Nhà hàng & quán ăn",lead:"Không khí quán, khách đông, món dọn lên bàn và địa chỉ rõ ràng. Mục tiêu là khách lưu video và rủ bạn tới.",brands:[
+  {n:"Lẩu Bò Khu Nhà Cháy",p:"130/50 Lê Quốc Hưng, Quận 4",d:"Kênh quán lẩu với nhân vật review cố định, món mới mỗi tuần, set tiệc và tiệc thôi nôi.",f:["Nhân vật review","Món mới","Đặt tiệc"],v:[["knc-rieucua","Lẩu riêu cua bắp hoa"],["knc-ech","Ếch núp lùm"],["knc-myxao","Mỳ xào Sing đảo lửa"]]},
+  {n:"Buffet Lẩu Chay 49K",p:"Lương Định Của, Đông Hòa, Dĩ An",d:"Cầm 50K đi ăn buffet: POV từ cửa vào tới quầy hơn 20 loại topping.",f:["POV","Giá sốc","Quầy buffet"],v:[["chay-final","Buffet lẩu chay 49K"],["chay-pov","POV một chiều ở quán"]]},
+  {n:"Gánh Hàng Ngan",p:"Món ngon Hà Nội · Q.1",d:"Món ngan và phở cuốn, chủ quán hướng dẫn cách ăn chuẩn vị.",f:["Hướng dẫn ăn","Cận món"],v:[["ngan-toi","Ngan cháy tỏi"],["ngan-phocuon","Phở cuốn chấm chuẩn vị"]]},
+  {n:"Bún bò O Văn",p:"Quận 4",d:"Một bàn đầy món buổi sáng, quay góc trên cao, nhịp nhanh.",f:["Flat lay","Nhịp nhanh"],v:[["bunbo","Bún bò O Văn Quận 4"]]}
+ ]},
+ {id:"tiem-banh",name:"Tiệm bánh",lead:"Bánh vừa ra lò, chương trình giờ vàng và những tình huống vui trong tiệm.",brands:[
+  {n:"Cocolala Bakery",p:"173 Thống Nhất, Bình Thọ, Thủ Đức",d:"Hơn 40 video cho tiệm: từng dòng bánh, khung giờ giảm giá, POV một ngày đi làm và clip hài của nhân viên.",f:["Món mới","Khuyến mãi","Hài tình huống"],v:[["coco-raylo","Khám phá bánh mới ra lò"],["coco-9k","Đại tiệc 39K còn 9K"],["coco-donut","Càn quét donut 10 ngày"],["coco-hai","Giới thiệu bánh kiểu hài"]]}
+ ]},
+ {id:"ca-phe",name:"Cà phê & trà",lead:"Không gian, ly nước dưới nắng, quầy pha chế. Video ngắn, đẹp như ảnh, kết bằng biển hiệu và địa chỉ.",brands:[
+  {n:"Cà Hê Tỉ Tê",p:"27 đường số 12, Bình Hưng Hòa, Bình Tân",d:"Quay 4K ánh sáng tự nhiên, nhấn vào cây xanh và ly nước best seller.",f:["4K","Cinematic","Không gian"],v:[["tite-nuoc","Ba món best seller"],["tite-art","The Art of espresso"]]},
+  {n:"Việt An Trà",p:"25A Đồng Nai, Cư xá Bắc Hải",d:"Quán trà và cà phê hai tầng: video không gian lúc lên đèn và trend biến hình với nhân viên.",f:["Không gian","Trend"],v:[["vat-6","Vibe quán khi thành phố lên đèn"],["vat-trend","Trend biến hình"]]},
+  {n:"Làng Cà Phê Bản Địa",p:"An Nhơn, Gò Vấp",d:"Chỉ đường từ đầu hẻm tới quán và chương trình freeship 3km.",f:["Chỉ đường","Freeship"],v:[["lang-dd","Quán chill mở 24/7"],["lang-ship","Freeship bán kính 3km"]]}
+ ]},
+ {id:"spa",name:"Spa & làm đẹp",lead:"Tạo cảm giác thư giãn và tin tưởng: thao tác tay nghề, bảng giá công khai, khách thật trải nghiệm.",brands:[
+  {n:"Pattaya Spa",p:"Quận 4",d:"Chuỗi review từng liệu trình theo phong cách Thái, tông màu ấm, nhịp chậm.",f:["Review liệu trình","Tông ấm"],v:[["pattaya-body","Massage body kiểu Thái"],["pattaya-goi","Gội đầu dưỡng sinh"]]},
+  {n:"HANI Skinlab",p:"59a1 Đường số 2, Trường Thọ, Thủ Đức",d:"POV khách đi spa một mình, một ngày làm nhân viên spa và review nặn mụn 190K.",f:["POV","Bảng giá","Trước sau"],v:[["hani-truongtho","Phát hiện spa chăm da ở Trường Thọ"],["hani-pov","POV đi spa một mình"]]}
+ ]},
+ {id:"thoi-trang",name:"Thời trang",lead:"Sản phẩm lên dáng thật: người mẫu ngoài phố, try-on tại tiệm, chi tiết đường may.",brands:[
+  {n:"Giày Milina",p:"Shop giày nữ",d:"Video bán hàng cho Shopee và TikTok Shop: best seller, restock, xưởng may và đồng giá.",f:["Try-on","Restock","Shopee"],v:[["milina-baoan","Sapo Bảo An best seller"]]},
+  {n:"Lookbook người mẫu",p:"Quay 4K ngoài phố, Quận 1",d:"Một buổi quay liền mạch ra nhiều outfit, dựng nhanh để đăng mỗi ngày.",f:["4K","Người mẫu","Số lượng lớn"],v:[["look-f6","Outfit ren đen"],["look-f7","Set nâu cá tính"],["look-setxanh","Set tennis xanh"]]}
+ ]},
+ {id:"thuong-hieu",name:"Xây dựng thương hiệu",lead:"Chủ doanh nghiệp tự kể câu chuyện của mình. Video dài hơn, nhiều thông tin, tạo uy tín lâu dài.",brands:[
+  {n:"Yến Sào Thiên Triều",p:"Văn phòng đại diện Hà Nội",d:"Series hỏi đáp với nhà sáng lập: đối thủ, sai lầm, phân biệt yến, quà tặng dịp lễ.",f:["Founder nói","Đồ họa thông tin","Series"],v:[["yen-doithu","Đối thủ của yến sào Thiên Triều"],["yen-quatang","Quà tặng mẹ 20/10"]]},
+  {n:"Bất động sản",p:"Dự án căn hộ, TP.HCM",d:"Chuyên viên dẫn khách qua tiện ích, flycam toàn khu và căn mẫu 2 phòng ngủ.",f:["Flycam","Người dẫn","Căn mẫu"],v:[["bds-an","Sở hữu view kênh đào"],["bds-ngoc","Căn 2PN tiêu chuẩn cao cấp"]]},
+  {n:"Review công nghệ",p:"Khung ngang YouTube",d:"Dẫn chương trình trong studio, đồ họa sản phẩm 3D, giải thích thông số dễ hiểu.",f:["16:9","Đồ họa 3D"],v:[["tech-ssd","Review SSD Samsung 980 Pro"]]}
+ ]},
+ {id:"dich-vu",name:"Giải trí & dịch vụ",lead:"Bida, tiệm xăm và dịch vụ cần khách tới tận nơi. Video tập trung vào không gian, giá và lý do để ghé.",brands:[
+  {n:"72 Billiards",p:"Cầu Văn An, Phường 12, Bình Thạnh",d:"Không gian neon, ưu đãi sinh viên, góc PS5. Chữ ngắn, nhịp theo nhạc.",f:["Neon","Ưu đãi"],v:[["bida-72","Chơi bida chỉ từ 1K/phút"]]},
+  {n:"Win Billiards Club",p:"TP.HCM",d:"Combo cú đêm, bàn mới và trần đèn lục giác.",f:["Combo","Không gian"],v:[["bida-win","Chơi tẹt ga chỉ 54K/giờ"]]},
+  {n:"KAEN Da Billiards",p:"273 Huỳnh Văn Bánh, Phú Nhuận",d:"Dẫn khách đi một vòng ba tầng, khu VIP và khu thường, chữ ngắn báo giá giờ vàng, kết bằng địa chỉ.",f:["Không gian","Giờ vàng"],v:[["bida-kaen","Địa điểm vui chơi xịn sò Sài Gòn"]]},
+  {n:"Kênh tiệm xăm",p:"Tiệm xăm nghệ thuật, TP.HCM",d:"Xây kênh bằng tình huống hài giữa thợ và khách, kết bằng tác phẩm full lưng.",f:["Hài tình huống","Khoe tác phẩm"],v:[["xam-quyt","Có mấy đồng bạc mà nỡ xăm quỵt"],["xam-khachnghi","Khách nghĩ và thợ nghĩ"],["xam-giaykhen","Xăm giấy khen"]]}
+ ]},
+ {id:"hai-trend",name:"Hài văn phòng & phim ngắn",lead:"Nội dung giải trí để kênh có người theo dõi đều: tình huống công sở, trend và phim ngắn quay như điện ảnh.",brands:[
+  {n:"Kênh văn phòng hài hước",p:"Thương hiệu làm đẹp, TP.HCM",d:"Diễn viên là nhân viên thật, mỗi tập một tình huống quen thuộc ở công ty.",f:["Sitcom","Nhân viên thật"],v:[["vp-complain","Khách complain, nhân viên mỏ hỗn"],["vp-quytac","5 quy tắc làm việc"]]},
+  {n:"Phim ngắn thời trang",p:"Đồ án tốt nghiệp",d:"Phim ngắn khung ngang, chỉnh màu điện ảnh, có phần hậu trường.",f:["Cinematic","16:9"],v:[["film-doan","Who's that girl?"]]}
+ ]}
+];
+// SCENE: ảnh hậu trường, video thành phẩm, các điểm máy tự ngắm qua (tỉ lệ ngang, dọc trên ảnh).
+const SCENE=[
+ {p:"hero",v:"coco-raylo",t:"Cocolala Bakery",f:[[.72,.55],[.4,.5],[.3,.42]]},
+ {p:"nem-cua-be",v:"vyanh-nem",t:"Bếp Nhà Vy Anh",f:[[.66,.5],[.5,.68],[.25,.72]]},
+ {p:"lau-bo",v:"knc-rieucua",t:"Lẩu Bò Khu Nhà Cháy",f:[[.64,.45],[.45,.6],[.3,.4]]}
+];
+// Trình tạo ý tưởng: hook theo ngành và kiểu, kết theo mục tiêu. {q} là tên quán.
+const TYPE={
+ an:{n:"Quán ăn, nhà hàng",x:"món",h:{pov:"POV: bạn đi ăn một mình và bước nhầm vào {q}.",chu:"Chủ quán nhìn thẳng vào máy: “Món này tôi ăn cả đời chưa chán.”",can:"Cận cảnh món vừa ra khỏi bếp, khói còn bốc, chưa ai nói câu nào.",hai:"Khách cầm tờ 100K hỏi nhân viên: “Nhiêu đây ăn được gì em?”"},s:{pov:"chay-pov",chu:"ngan-phocuon",can:"knc-myxao",hai:"cx-chioi"}},
+ bep:{n:"Bếp online",x:"món",h:{pov:"POV: 11 giờ trưa, cả nhà đói và bạn chưa nấu gì.",chu:"Chủ bếp bưng mâm món lên: “Trời này mà ăn món này thì hết ý.”",can:"Tiếng dao, tiếng chảo dầu, rồi nắp hộp đóng lại.",hai:"Shipper giao đồ xong đứng hít hà, chưa chịu đi."},s:{pov:"vyanh-nem",chu:"bh-giacay",can:"vyanh-xoi",hai:"cx-chioi"}},
+ banh:{n:"Tiệm bánh",x:"bánh",h:{pov:"POV: bạn chỉ định ghé {q} mua đúng một cái bánh.",chu:"Thợ bánh mở lò: “Mẻ này ra là hết trong buổi sáng.”",can:"Dao cắt qua lớp vỏ giòn, nhân chảy chậm ra khay.",hai:"Nhân viên giới thiệu bánh nghiêm túc như đọc bản tin thời sự."},s:{pov:"coco-raylo",chu:"coco-9k",can:"coco-donut",hai:"coco-hai"}},
+ cafe:{n:"Cà phê, trà",x:"món nước",h:{pov:"POV: bạn đi theo con hẻm nhỏ và cuối hẻm là {q}.",chu:"Người pha chế: “Khách quen vào là gọi đúng ly này.”",can:"Đá rơi vào ly, sữa loang trong nắng, không lời thoại.",hai:"Nhân viên ca sáng trước và sau ly cà phê đầu tiên."},s:{pov:"lang-dd",chu:"lang-ship",can:"tite-nuoc",hai:"vat-trend"}},
+ spa:{n:"Spa, làm đẹp",x:"liệu trình",h:{pov:"POV: một ngày quá mệt và bạn tự thưởng cho mình ở {q}.",chu:"Chủ spa: “Trước khi làm, tôi luôn hỏi khách một câu này.”",can:"Tiếng nước, tiếng khăn ấm, bàn tay kỹ thuật viên làm chậm rãi.",hai:"Đi spa với bạn thân: một người thư giãn, một người ngủ ngáy."},s:{pov:"hani-pov",chu:"hani-truongtho",can:"pattaya-goi",hai:"hani-pov"}},
+ choi:{n:"Bida, giải trí",x:"dịch vụ",h:{pov:"POV: hội bạn rủ đi “một ván thôi” ở {q}.",chu:"Chủ quán dẫn một vòng: “Để tôi chỉ góc khách hay tranh nhau.”",can:"Bi lăn chậm, tiếng chạm bi, đèn neon hắt lên mặt bàn.",hai:"Người thua phải trả tiền giờ, và ai cũng bắt đầu diễn."},s:{pov:"bida-72",chu:"bida-kaen",can:"bida-win",hai:"xam-khachnghi"}}
+};
+const STYLE={
+ pov:{n:"Góc nhìn khách (POV)",m:"Máy cầm tay đi từ cửa vào, thấy không gian, chọn {x}, thử lần đầu và phản ứng thật."},
+ chu:{n:"Chủ quán lên hình",m:"Chủ kể ngắn vì sao làm {x} này, xen cảnh tay nghề và khách đang dùng."},
+ can:{n:"Cận cảnh, ít lời",m:"Năm đến bảy cảnh cận {x}, cắt theo nhịp nhạc, chữ ngắn thay lời thoại."},
+ hai:{n:"Tình huống hài",m:"Đẩy tình huống thêm một nấc, rồi {x} xuất hiện như lời giải."}
+};
+const GOAL={
+ moi:{n:"Kéo khách mới",e:"Hiện biển hiệu, địa chỉ, giờ mở cửa và lời rủ: “Lưu lại, cuối tuần ghé {q}.”"},
+ mon:{n:"Giới thiệu cái mới",e:"Dừng ở {x} mới, hiện tên và giá, mời khách bình luận muốn thử cùng ai."},
+ sale:{n:"Đẩy khuyến mãi",e:"Hiện ưu đãi và ngày kết thúc thật to, chỉ cách nhận tại {q}."}
+};
+const MOS=[["mon-thai","Bàn món Thái, hai đèn LED và máy đặt chân",1],["gimbal","Quay chuyển động bằng gimbal"],["review-mon","Quay review món tại quán"],["bep-nha","Quay món tại bếp nhà",1],["ho-boi","Xem lại cảnh cùng kịch bản"],["san-vuon","Dựng đèn quay nấu ăn ngoài sân"]];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mm=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const PLAY='<span class="play"><svg viewBox="0 0 10 12"><path d="M0 0l10 6-10 6z"/></svg></span>';
+const vids=[],pics=[];
+IND.forEach(i=>i.brands.forEach(b=>b.v.forEach(v=>vids.push({s:v[0],t:v[1],b:b.n+", "+i.name}))));
+MOS.forEach(x=>pics.push({s:x[0],t:x[1]}));
+$("nBrand").textContent=IND.reduce((a,i)=>a+i.brands.length,0);
+$("nInd").textContent=IND.length;
+$("mos").innerHTML=MOS.map(x=>`<button data-p="${x[0]}"${x[2]?' class="w"':""}><img src="bts/${x[0]}.jpg" alt="" loading="lazy"><span>${esc(x[1])}</span></button>`).join("");
+$("tabs").innerHTML=IND.map(i=>`<button role="tab" id="tab-${i.id}" data-t="${i.id}" aria-controls="panel">${esc(i.name)}</button>`).join("");
+const card=v=>{const d=D[v[0]]||[0,0];return `<button class="card${d[1]?" land":""}" data-v="${esc(v[0])}"><span class="im"><img src="v/${esc(v[0])}.jpg" alt="" loading="lazy">${PLAY}<span class="dur">${mm(d[0])}</span></span><b>${esc(v[1])}</b></button>`};
+const show=id=>{const i=IND.find(x=>x.id===id);if(!i)return false;
+ document.querySelectorAll("#tabs button").forEach(b=>{const on=b.dataset.t===id;b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1;if(on){const r=$("tabs");r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2}});
+ $("panel").setAttribute("aria-labelledby","tab-"+id);
+ $("panel").innerHTML=`<p class="lead">${esc(i.lead)}</p>`+i.brands.map(b=>`<div class="brand"><div><h3>${esc(b.n)}</h3><p class="place">${esc(b.p)}</p><p>${esc(b.d)}</p><p class="fm">${b.f.map(esc).join(", ")}</p></div><div class="rail">${b.v.map(card).join("")}</div></div>`).join("");
+ return true};
+show(IND[0].id);
+// Link cũ dạng #spa, #ca-phe vẫn mở đúng ngành.
+const route=()=>{if(show(location.hash.slice(1)))$("du-an").scrollIntoView()};
+addEventListener("hashchange",route);route();
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(b.dataset.t)});
+$("tabs").addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1}[e.key];if(!k)return;e.preventDefault();const n=IND.findIndex(i=>i.id===document.activeElement.dataset.t),t=IND[(n+k+IND.length)%IND.length].id;show(t);$("tab-"+t).focus()});
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+// Máy quay ở đầu trang: khung ngắm phóng to đúng vị trí đang đứng trên ảnh.
+const shot=$("shot"),cam=$("cam"),lens=$("lens"),scene=$("scene"),cv=$("cv"),Z=1.45;
+let sc=0,cx=0,cy=0,geo=null,demo=0;
+const measure=()=>{const W=shot.clientWidth,H=shot.clientHeight,k=Math.max(W/scene.naturalWidth,H/scene.naturalHeight),w=scene.naturalWidth*k,h=scene.naturalHeight*k;geo={W,H,w,h,ox:(W-w)/2,oy:(H-h)/2};lens.style.width=w*Z+"px"};
+const put=(x,y,glide)=>{if(!geo||!geo.w)return;const a=cam.offsetWidth,b=cam.offsetHeight,m=8;
+ cx=Math.max(a/2+m,Math.min(geo.W-a/2-m,x));cy=Math.max(b/2+m,Math.min(geo.H-b/2-m,y));
+ cam.classList.toggle("go",!!glide&&!calm);cam.style.transform=`translate(${cx-a/2}px,${cy-b/2}px)`;
+ // Ánh xạ cả quãng di chuyển của máy lên toàn bộ ảnh, để ngắm được tới tận mép.
+ const s=lens.parentNode,u=(cx-a/2-m)/Math.max(1,geo.W-a-2*m),v=(cy-b/2-m)/Math.max(1,geo.H-b-2*m),vis=(d,o,f)=>(-o+f*d);
+ const px=vis(geo.W,geo.ox,u),py=vis(geo.H,geo.oy,v);
+ lens.style.left=Math.max(s.clientWidth-geo.w*Z,Math.min(0,s.clientWidth/2-px*Z))+"px";lens.style.top=Math.max(s.clientHeight-geo.h*Z,Math.min(0,s.clientHeight/2-py*Z))+"px"};
+const aim=(f,g)=>put(geo.ox+f[0]*geo.w,geo.oy+f[1]*geo.h,g);
+const say=s=>{$("hint").textContent=s};
+const HINT="Kéo điện thoại để ngắm cảnh, bấm nút đỏ để xem thành phẩm.";
+const endDemo=()=>{clearInterval(demo);demo=0};
+const cut=()=>{cam.classList.remove("live");cv.pause();$("snap").setAttribute("aria-label","Bấm quay để xem video hoàn thiện");say(HINT)};
+const roll=()=>{endDemo();if(cam.classList.contains("live")){cut();return}
+ const s=SCENE[sc];if(cv.dataset.s!==s.v){cv.poster=`v/${s.v}.jpg`;cv.src=`v/${s.v}.mp4`;cv.dataset.s=s.v}
+ cam.classList.add("live","flash");setTimeout(()=>cam.classList.remove("flash"),400);
+ const p=cv.play();if(p)p.catch(()=>{});$("snap").setAttribute("aria-label","Dừng và ngắm lại cảnh");say(`Video Knine làm cho ${s.t}. Chạm vào để xem có tiếng.`)};
+const load=i=>{sc=i;cut();const s=SCENE[i];document.querySelectorAll("#scn button").forEach((b,k)=>b.setAttribute("aria-pressed",k===i));
+ scene.alt="Hậu trường quay tại "+s.t;scene.src=lens.src=`bts/${s.p}.jpg`;
+ const go=()=>{measure();aim(s.f[0],false)};scene.complete&&scene.naturalWidth?go():scene.onload=go};
+$("scn").innerHTML=SCENE.map((s,i)=>`<button data-i="${i}" aria-label="Buổi quay ${esc(s.t)}" title="${esc(s.t)}"><img src="bts/${s.p}.jpg" alt=""></button>`).join("");
+$("scn").onclick=e=>{const b=e.target.closest("button");if(b){endDemo();load(+b.dataset.i)}};
+load(0);
+if(!calm){let n=0;demo=setInterval(()=>{n++;if(n>4)return endDemo();const f=SCENE[sc].f;if(geo)aim(f[n%f.length],true)},1900)}
+let drag=null;
+cam.addEventListener("pointerdown",e=>{if(e.target.id==="snap")return;endDemo();drag={x:e.clientX-cx,y:e.clientY-cy,sx:e.clientX,sy:e.clientY,m:false};cam.setPointerCapture(e.pointerId)});
+cam.addEventListener("pointermove",e=>{if(!drag)return;if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>5)drag.m=true;if(drag.m)put(e.clientX-drag.x,e.clientY-drag.y)});
+cam.addEventListener("pointerup",()=>{const d=drag;drag=null;if(d&&!d.m&&cam.classList.contains("live"))open(vids,vids.findIndex(x=>x.s===SCENE[sc].v))});
+cam.addEventListener("pointercancel",()=>{drag=null});
+cam.addEventListener("dragstart",e=>e.preventDefault());
+shot.addEventListener("click",e=>{if(e.target.closest("#cam"))return;endDemo();const q=shot.getBoundingClientRect();put(e.clientX-q.left,e.clientY-q.top,true)});
+cam.addEventListener("keydown",e=>{if(e.target!==cam)return;const k={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(k){e.preventDefault();endDemo();put(cx+k[0],cy+k[1])}else if(e.key==="Enter"){roll()}});
+$("snap").onclick=roll;
+const roS=new ResizeObserver(()=>{if(scene.naturalWidth&&geo){const u=cx/geo.W,v=cy/geo.H;measure();put(u*geo.W,v*geo.H)}});roS.observe(shot);
+const ioS=new IntersectionObserver(a=>{if(!cam.classList.contains("live"))return;if(a[0].isIntersecting){const p=cv.play();if(p)p.catch(()=>{})}else cv.pause()});ioS.observe(shot);
+const dlg=$("dlg"),pl=$("player"),ph=$("photo"),cap=$("cap");
+let set=vids,cur=0;
+const stop=()=>{pl.pause();pl.removeAttribute("src");pl.load()};
+const open=(l,i)=>{set=l;cur=(i+l.length)%l.length;const x=l[cur],v=l===vids;pl.hidden=!v;ph.hidden=v;cv.pause();
+ if(v){pl.poster=`v/${x.s}.jpg`;pl.src=`v/${x.s}.mp4`}else{stop();ph.src=`bts/${x.s}.jpg`;ph.alt=x.t}
+ cap.innerHTML=esc(x.t)+(v?`<small>${esc(x.b)}</small>`:"");
+ if(!dlg.open)dlg.showModal();if(v){const p=pl.play();if(p)p.catch(()=>{})}};
+document.body.addEventListener("click",e=>{const b=e.target.closest("[data-v],[data-p]");if(!b)return;const l=b.dataset.v?vids:pics;open(l,l.findIndex(x=>x.s===(b.dataset.v||b.dataset.p)))});
+$("prev").onclick=()=>open(set,cur-1);$("next").onclick=()=>open(set,cur+1);$("close").onclick=()=>dlg.close();
+dlg.addEventListener("close",()=>stop());
+dlg.addEventListener("click",e=>{if(e.target.classList.contains("lb"))dlg.close()});
+// Vuốt lên hoặc xuống trên điện thoại để chuyển, giống lướt TikTok.
+let ty=null;
+dlg.addEventListener("touchstart",e=>{ty=e.touches.length===1?[e.touches[0].clientX,e.touches[0].clientY]:null},{passive:true});
+dlg.addEventListener("touchend",e=>{if(!ty)return;const x=e.changedTouches[0].clientX-ty[0],y=e.changedTouches[0].clientY-ty[1];ty=null;if(Math.abs(y)>70&&Math.abs(y)>Math.abs(x)*1.4)open(set,cur+(y<0?1:-1))});
+$("rnd").onclick=()=>open(vids,Math.floor(Math.random()*vids.length));
+// Rê chuột vào thẻ video thì chạy thử không tiếng.
+if(matchMedia("(hover:hover)").matches&&!calm){let tm=0,pv=null;const off=()=>{clearTimeout(tm);if(pv){pv.pause();pv.removeAttribute("src");pv.remove();pv=null}};
+ $("panel").addEventListener("mouseover",e=>{const c=e.target.closest(".card");if(!c||c.contains(e.relatedTarget))return;off();tm=setTimeout(()=>{pv=document.createElement("video");pv.muted=pv.loop=pv.playsInline=true;pv.src=`v/${c.dataset.v}.mp4`;c.querySelector("img").after(pv);const p=pv.play();if(p)p.catch(()=>{})},220)});
+ $("panel").addEventListener("mouseout",e=>{const c=e.target.closest(".card");if(c&&!c.contains(e.relatedTarget))off()})}
+// Trình tạo ý tưởng
+const st={type:"an",style:"pov",goal:"moi",shop:""},SETS={type:TYPE,style:STYLE,goal:GOAL};
+const fill=(s,x)=>s.replaceAll("{q}",st.shop.trim()||"quán bạn").replaceAll("{x}",x).replace(/^./,c=>c.toUpperCase());
+const plan=()=>{const T=TYPE[st.type],S=STYLE[st.style],G=GOAL[st.goal];return{t:`${S.n}, ${G.n.toLowerCase()}`,b:[["3 giây đầu",fill(T.h[st.style],T.x)],["Phần giữa",fill(S.m,T.x)],["Đoạn kết",fill(G.e,T.x)]],v:vids.find(x=>x.s===T.s[st.style])}};
+const draw=()=>{document.querySelectorAll(".opt").forEach(o=>{const k=o.dataset.k;if(!o.children.length)o.innerHTML=Object.entries(SETS[k]).map(([i,x])=>`<button type="button" data-o="${i}">${esc(x.n)}</button>`).join("");[...o.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.o===st[k]))});
+ const p=plan();$("out").innerHTML=`<h3>${esc(p.t)}</h3>`+p.b.map(x=>`<div class="beat"><b>${x[0]}</b><div>${esc(x[1])}</div></div>`).join("")+`<button class="sam" data-v="${p.v.s}"><img src="v/${p.v.s}.jpg" alt=""><div><span>Video tham khảo Knine đã làm</span><b>${esc(p.v.t)}</b><span>${esc(p.v.b)}</span></div></button>`;$("copy").textContent="Chép ý tưởng"};
+document.querySelector(".lab").addEventListener("click",e=>{const b=e.target.closest("[data-o]");if(b){st[b.parentNode.dataset.k]=b.dataset.o;draw()}});
+$("shop").addEventListener("input",e=>{st.shop=e.target.value;draw()});
+$("copy").onclick=async()=>{const p=plan(),x=`Chào Knine, mình muốn làm video cho ${st.shop.trim()||"quán"} (${TYPE[st.type].n}).\nHướng: ${p.t}\n`+p.b.map(i=>`- ${i[0]}: ${i[1]}`).join("\n");
+ let ok=false;try{await navigator.clipboard.writeText(x);ok=true}catch(_){const a=document.createElement("textarea");a.value=x;a.style.cssText="position:fixed;opacity:0";document.body.append(a);a.select();try{ok=document.execCommand("copy")}catch(_){}a.remove()}
+ $("copy").textContent=ok?"Đã chép, dán vào Zalo nhé":"Chưa chép được, bạn bôi đen để chép"};
+const hot=null,start=d=>{for(const k of["type","style","goal"])if(d&&SETS[k][d[k]])st[k]=d[k];if(d&&typeof d.shop==="string"){st.shop=d.shop;$("shop").value=d.shop}draw()};
+draw();hot?.snapshot?.(()=>({...st}));hot?.ready?hot.ready(start):start(hot?.data);
+dlg.addEventListener("keydown",e=>{if(e.target===pl)return;if(e.key==="ArrowRight")open(set,cur+1);if(e.key==="ArrowLeft")open(set,cur-1)});
+}
+</script>
+</body>
+</html>

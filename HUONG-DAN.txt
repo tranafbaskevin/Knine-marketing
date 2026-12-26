@@ -1,0 +1,11 @@
+WEBSITE KNINE MARKETING
+
+Trong thư mục này:
+- index.html   trang chính, giữ nguyên tên này
+- v/           video và ảnh bìa
+- bts/         ảnh hậu trường
+- _worker.js   giúp video chạy trên iPhone khi đăng ở Cloudflare Pages
+- favicon.svg  biểu tượng trên tab trình duyệt
+
+Khi đăng: đưa toàn bộ các mục trên lên cùng một chỗ, không đổi tên file, không tách thư mục.
+Xem thử trên máy: bấm đúp vào index.html.
