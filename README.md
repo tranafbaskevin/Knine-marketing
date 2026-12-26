@@ -68,7 +68,7 @@ Quy tắc quan trọng:
 | 4 | Hậu trường | `id="hau-truong"` | 6 ảnh, bấm để xem lớn |
 | 5 | Dự án | `id="du-an"` | 9 ngành, mỗi ngành liệt kê thương hiệu và video |
 | 6 | Lên ý tưởng | `id="y-tuong"` | Khách chọn ngành, kiểu, mục tiêu để ra khung kịch bản |
-| 7 | Gói dịch vụ | `id="goi"` | Gói xây kênh 5tr9/tháng và 5 dịch vụ |
+| 7 | Gói dịch vụ | `id="goi"` | Gói xây kênh chỉ từ 5 triệu 9/tháng và 5 dịch vụ |
 | 8 | Liên hệ | `id="lienhe"` | 4 bước làm việc, số điện thoại, nút Zalo |
 | 9 | Chân trang | `<footer` | Hotline, tháng cập nhật |
 | 10 | Thanh nút dưới màn hình | `class="bar"` | Gọi ngay và Nhắn Zalo, hiện khi màn hình từ 820px trở xuống |
@@ -236,7 +236,7 @@ Dùng Tìm và thay thế tất cả, làm đủ hai lượt:
 
 ### Đổi giá hoặc nội dung gói
 
-Tìm `id="goi"`. Giá nằm ở `<div class="price">5tr9<small> /tháng</small></div>`. Nếu đổi giá, xem lại tiêu đề "Chưa tới 200K mỗi ngày" ngay phía trên: 5.900.000 chia 30 ngày là khoảng 197.000 đồng.
+Tìm `id="goi"`. Giá nằm ở `<div class="price"><span>CHỈ TỪ</span>5 TRIỆU 9<small> / THÁNG</small></div>`. Nếu đổi giá, sửa cả tiêu đề "Chỉ từ 197K mỗi ngày" ngay phía trên: 5.900.000 chia 30 ngày là khoảng 197.000 đồng. Giá dài hơn "5 TRIỆU 9" thì xem lại trên điện thoại để chắc chắn vẫn nằm gọn một dòng.
 
 ### Thêm một video cho thương hiệu đã có
 
@@ -351,7 +351,7 @@ Chưa kiểm tra:
 
 ## 12. Việc còn mở
 
-- [ ] Gói 5tr9: chưa ghi số video mỗi tháng và có gồm đăng bài hay không. Trang đang ghi "Nhắn Zalo để nhận chi tiết gói".
+- [ ] Gói chỉ từ 5 triệu 9: chưa ghi số video mỗi tháng và có gồm đăng bài hay không. Trang đang ghi "Nhắn Zalo để nhận chi tiết gói".
 - [ ] Bổ sung các video khách còn lại chưa có trên trang.
 - [ ] Bấm thử vài video trên iPhone thật ở knine-marketing.pages.dev.
 - [ ] Chưa có ảnh xem trước khi gửi link qua Zalo hoặc Facebook (`og:image`). Thêm được sau khi chốt dùng địa chỉ knine-marketing.pages.dev lâu dài.
@@ -366,6 +366,7 @@ Chưa kiểm tra:
 - Thêm máy quay kéo được, phần lên ý tưởng, xem trước khi rê chuột, vuốt để chuyển video, nút xem ngẫu nhiên.
 - Thêm KAEN Da Billiards, nâng tổng số lên 50 video.
 - Bỏ gói "Booking số lượng", thêm gói xây kênh 5tr9/tháng.
+- Bản 2: giá trên banner đổi thành "CHỈ TỪ 5 TRIỆU 9 / THÁNG", tiêu đề đổi thành "Chỉ từ 197K mỗi ngày, quán có cả team làm kênh".
 - Tách trang khỏi claude.ai để chạy độc lập, thêm `_worker.js` và `favicon.svg`.
 
 ## 14. Lỗi hay gặp
